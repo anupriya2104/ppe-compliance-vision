@@ -1,0 +1,10 @@
+ultralytics>=8.3
+numpy
+pandas
+pillow
+pyyaml
+matplotlib
+opencv-python-headless
+onnx
+onnxruntime
+onnxslim

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+datasets/
+runs/
+*.pt
+*.onnx
+*.mp4
+results/_bench/
+results/_person_only/
+results/video/annotated.mp4
+!results/weights/*.pt
