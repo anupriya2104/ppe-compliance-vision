@@ -23,7 +23,7 @@ def main():
 
     from ultralytics import YOLO
 
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     rows = []
     for sz in a.imgsz:
         onnx_path = YOLO(a.model).export(format="onnx", imgsz=sz, dynamic=False, simplify=True)

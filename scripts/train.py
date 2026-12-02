@@ -32,6 +32,9 @@ def run(name: str, data: str, epochs: int, imgsz: int, batch: int, device, proje
     cfg = dict(EXPERIMENTS[name])
     weights = cfg.pop("weights")
     model = YOLO(weights)
+    # Absolute path: with a relative `project`, recent Ultralytics versions nest the run
+    # under runs/detect/<project>/<name>, so later scripts would not find the weights.
+    project = str(Path(project).resolve())
     t0 = time.time()
     model.train(data=data, epochs=epochs, imgsz=imgsz, batch=batch, device=device,
                 project=project, name=name, exist_ok=True, seed=seed, deterministic=True,
@@ -39,7 +42,7 @@ def run(name: str, data: str, epochs: int, imgsz: int, batch: int, device, proje
     minutes = (time.time() - t0) / 60
     info = {"run": name, "weights_init": weights, "overrides": cfg, "epochs": epochs,
             "imgsz": imgsz, "batch": batch, "seed": seed, "train_minutes": round(minutes, 2)}
-    out = Path(project) / name
+    out = Path(model.trainer.save_dir)
     (out / "experiment.json").write_text(json.dumps(info, indent=2))
     return info
 

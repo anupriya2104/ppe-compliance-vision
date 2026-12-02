@@ -80,6 +80,7 @@ def main():
     ap.add_argument("--device", default=None)
     ap.add_argument("--skip-baseline", action="store_true")
     a = ap.parse_args()
+    a.project = str(Path(a.project).resolve())  # see train.py: relative paths get nested
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     runs = [n for n in ORDER if (Path(a.project) / n / "weights" / "best.pt").exists()]
