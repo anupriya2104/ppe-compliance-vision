@@ -1,0 +1,284 @@
+{
+  "root": "data/ppe",
+  "classes": [
+    "helmet",
+    "gloves",
+    "vest",
+    "boots",
+    "goggles",
+    "Person",
+    "no_helmet",
+    "no_goggle",
+    "no_gloves",
+    "no_boots",
+    "forklift",
+    "no_vest"
+  ],
+  "splits": {
+    "train": {
+      "images": 700,
+      "background_images": 0,
+      "missing_label_files": 0,
+      "instances": {
+        "helmet": 1122,
+        "gloves": 1335,
+        "vest": 1265,
+        "boots": 1748,
+        "goggles": 535,
+        "Person": 1690,
+        "no_helmet": 524,
+        "no_goggle": 232,
+        "no_gloves": 722,
+        "no_boots": 494,
+        "forklift": 240,
+        "no_vest": 381
+      },
+      "images_with_class": {
+        "helmet": 534,
+        "gloves": 473,
+        "vest": 558,
+        "boots": 510,
+        "goggles": 383,
+        "Person": 692,
+        "no_helmet": 290,
+        "no_goggle": 199,
+        "no_gloves": 298,
+        "no_boots": 213,
+        "forklift": 176,
+        "no_vest": 262
+      },
+      "boxes_total": 10288,
+      "box_area_frac_percentiles": {
+        "5": 0.0001248858,
+        "25": 0.0007960788,
+        "50": 0.004601592,
+        "75": 0.015049626425,
+        "95": 0.26491858092
+      },
+      "tiny_boxes_lt_0.05pct_of_image": 2037,
+      "label_issues": [],
+      "distinct_image_sizes": 9,
+      "most_common_sizes": [
+        [
+          [
+            2048,
+            1360
+          ],
+          254
+        ],
+        [
+          [
+            2048,
+            1152
+          ],
+          102
+        ],
+        [
+          [
+            1360,
+            2048
+          ],
+          102
+        ],
+        [
+          [
+            2048,
+            2048
+          ],
+          99
+        ],
+        [
+          [
+            1152,
+            2048
+          ],
+          95
+        ]
+      ]
+    },
+    "val": {
+      "images": 200,
+      "background_images": 0,
+      "missing_label_files": 0,
+      "instances": {
+        "helmet": 294,
+        "gloves": 381,
+        "vest": 340,
+        "boots": 481,
+        "goggles": 139,
+        "Person": 481,
+        "no_helmet": 179,
+        "no_goggle": 82,
+        "no_gloves": 203,
+        "no_boots": 178,
+        "forklift": 73,
+        "no_vest": 130
+      },
+      "images_with_class": {
+        "helmet": 146,
+        "gloves": 136,
+        "vest": 157,
+        "boots": 155,
+        "goggles": 102,
+        "Person": 200,
+        "no_helmet": 91,
+        "no_goggle": 56,
+        "no_gloves": 94,
+        "no_boots": 71,
+        "forklift": 46,
+        "no_vest": 84
+      },
+      "boxes_total": 2961,
+      "box_area_frac_percentiles": {
+        "5": 0.0001410688,
+        "25": 0.000884322,
+        "50": 0.0044701664,
+        "75": 0.01504476,
+        "95": 0.23999200379999996
+      },
+      "tiny_boxes_lt_0.05pct_of_image": 570,
+      "label_issues": [],
+      "distinct_image_sizes": 9,
+      "most_common_sizes": [
+        [
+          [
+            2048,
+            1360
+          ],
+          67
+        ],
+        [
+          [
+            2048,
+            2048
+          ],
+          29
+        ],
+        [
+          [
+            2048,
+            1152
+          ],
+          28
+        ],
+        [
+          [
+            1360,
+            2048
+          ],
+          28
+        ],
+        [
+          [
+            1152,
+            2048
+          ],
+          28
+        ]
+      ]
+    },
+    "test": {
+      "images": 100,
+      "background_images": 0,
+      "missing_label_files": 0,
+      "instances": {
+        "helmet": 160,
+        "gloves": 213,
+        "vest": 211,
+        "boots": 255,
+        "goggles": 77,
+        "Person": 272,
+        "no_helmet": 110,
+        "no_goggle": 33,
+        "no_gloves": 117,
+        "no_boots": 75,
+        "forklift": 35,
+        "no_vest": 56
+      },
+      "images_with_class": {
+        "helmet": 79,
+        "gloves": 73,
+        "vest": 86,
+        "boots": 66,
+        "goggles": 54,
+        "Person": 99,
+        "no_helmet": 47,
+        "no_goggle": 28,
+        "no_gloves": 42,
+        "no_boots": 31,
+        "forklift": 25,
+        "no_vest": 38
+      },
+      "boxes_total": 1614,
+      "box_area_frac_percentiles": {
+        "5": 0.00013860000000000004,
+        "25": 0.00095775,
+        "50": 0.00471621645,
+        "75": 0.0148638153,
+        "95": 0.23497620553499987
+      },
+      "tiny_boxes_lt_0.05pct_of_image": 276,
+      "label_issues": [],
+      "distinct_image_sizes": 7,
+      "most_common_sizes": [
+        [
+          [
+            2048,
+            1360
+          ],
+          40
+        ],
+        [
+          [
+            1152,
+            2048
+          ],
+          18
+        ],
+        [
+          [
+            2048,
+            2048
+          ],
+          13
+        ],
+        [
+          [
+            2048,
+            1152
+          ],
+          11
+        ],
+        [
+          [
+            1360,
+            2048
+          ],
+          11
+        ]
+      ]
+    }
+  },
+  "near_duplicates": {
+    "within_train": [
+      [
+        "source-3978abe9cfed5d8a5faa5a98dfe4b00a.jpg",
+        "source-efc23273c04e007083114c0f217335f0.jpg",
+        0.871
+      ]
+    ],
+    "within_val": [],
+    "within_test": [],
+    "train_vs_val": [
+      [
+        "source-efc23273c04e007083114c0f217335f0.jpg",
+        "source-9e10b0409f922546c35b276eb5a5756e.jpg",
+        0.9159
+      ]
+    ],
+    "train_vs_test": [],
+    "val_vs_test": []
+  },
+  "duplicate_threshold_corr": 0.95,
+  "train_imbalance_ratio_max_over_min": 7.5344827586206895
+}

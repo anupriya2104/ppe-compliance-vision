@@ -1,0 +1,200 @@
+{
+  "root": "/kaggle/working/ppe-compliance-vision/datasets/construction-ppe",
+  "classes": [
+    "helmet",
+    "gloves",
+    "vest",
+    "boots",
+    "goggles",
+    "Person",
+    "no_helmet",
+    "no_goggle",
+    "no_gloves",
+    "no_boots",
+    "forklift",
+    "no_vest"
+  ],
+  "splits": {
+    "train": {
+      "images": 800,
+      "background_images": 0,
+      "missing_label_files": 0,
+      "instances": {
+        "helmet": 1282,
+        "gloves": 1548,
+        "vest": 1476,
+        "boots": 2003,
+        "goggles": 612,
+        "Person": 1962,
+        "no_helmet": 634,
+        "no_goggle": 265,
+        "no_gloves": 839,
+        "no_boots": 569,
+        "forklift": 275,
+        "no_vest": 437
+      },
+      "images_with_class": {
+        "helmet": 613,
+        "gloves": 546,
+        "vest": 644,
+        "boots": 576,
+        "goggles": 437,
+        "Person": 791,
+        "no_helmet": 337,
+        "no_goggle": 227,
+        "no_gloves": 340,
+        "no_boots": 244,
+        "forklift": 201,
+        "no_vest": 300
+      },
+      "boxes_total": 11902,
+      "box_area_frac_percentiles": {
+        "5": 0.000126,
+        "25": 0.0008190697500000001,
+        "50": 0.004620000000000001,
+        "75": 0.015048439674999999,
+        "95": 0.26230486946499987
+      },
+      "tiny_boxes_lt_0.05pct_of_image": 2313,
+      "label_issues": [],
+      "distinct_image_sizes": 9,
+      "most_common_sizes": [
+        [
+          [
+            2048,
+            1360
+          ],
+          294
+        ],
+        [
+          [
+            2048,
+            1152
+          ],
+          113
+        ],
+        [
+          [
+            1360,
+            2048
+          ],
+          113
+        ],
+        [
+          [
+            1152,
+            2048
+          ],
+          113
+        ],
+        [
+          [
+            2048,
+            2048
+          ],
+          112
+        ]
+      ]
+    },
+    "val": {
+      "images": 200,
+      "background_images": 0,
+      "missing_label_files": 0,
+      "instances": {
+        "helmet": 294,
+        "gloves": 381,
+        "vest": 340,
+        "boots": 481,
+        "goggles": 139,
+        "Person": 481,
+        "no_helmet": 179,
+        "no_goggle": 82,
+        "no_gloves": 203,
+        "no_boots": 178,
+        "forklift": 73,
+        "no_vest": 130
+      },
+      "images_with_class": {
+        "helmet": 146,
+        "gloves": 136,
+        "vest": 157,
+        "boots": 155,
+        "goggles": 102,
+        "Person": 200,
+        "no_helmet": 91,
+        "no_goggle": 56,
+        "no_gloves": 94,
+        "no_boots": 71,
+        "forklift": 46,
+        "no_vest": 84
+      },
+      "boxes_total": 2961,
+      "box_area_frac_percentiles": {
+        "5": 0.0001410688,
+        "25": 0.000884322,
+        "50": 0.0044701664,
+        "75": 0.01504476,
+        "95": 0.23999200379999996
+      },
+      "tiny_boxes_lt_0.05pct_of_image": 570,
+      "label_issues": [],
+      "distinct_image_sizes": 9,
+      "most_common_sizes": [
+        [
+          [
+            2048,
+            1360
+          ],
+          67
+        ],
+        [
+          [
+            2048,
+            2048
+          ],
+          29
+        ],
+        [
+          [
+            2048,
+            1152
+          ],
+          28
+        ],
+        [
+          [
+            1360,
+            2048
+          ],
+          28
+        ],
+        [
+          [
+            1152,
+            2048
+          ],
+          28
+        ]
+      ]
+    }
+  },
+  "near_duplicates": {
+    "within_train": [
+      [
+        "source-3978abe9cfed5d8a5faa5a98dfe4b00a.jpg",
+        "source-efc23273c04e007083114c0f217335f0.jpg",
+        0.871
+      ]
+    ],
+    "within_val": [],
+    "train_vs_val": [
+      [
+        "source-efc23273c04e007083114c0f217335f0.jpg",
+        "source-9e10b0409f922546c35b276eb5a5756e.jpg",
+        0.9159
+      ]
+    ]
+  },
+  "duplicate_threshold_corr": 0.95,
+  "train_imbalance_ratio_max_over_min": 7.558490566037736
+}

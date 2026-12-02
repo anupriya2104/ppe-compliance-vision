@@ -1,0 +1,68 @@
+{
+  "machine": {
+    "cpu": "x86_64",
+    "threads": 4
+  },
+  "rows": [
+    {
+      "format": "pytorch",
+      "imgsz": 640,
+      "mAP50": 0.7716,
+      "mAP50-95": 0.5486,
+      "inference_ms": 59.1,
+      "total_ms": 60.8,
+      "fps_cpu": 16.5,
+      "size_mb": 6.49
+    },
+    {
+      "format": "onnx",
+      "imgsz": 640,
+      "mAP50": 0.7748,
+      "mAP50-95": 0.5485,
+      "inference_ms": 62.3,
+      "total_ms": 64.5,
+      "fps_cpu": 15.5,
+      "size_mb": 12.78
+    },
+    {
+      "format": "pytorch",
+      "imgsz": 416,
+      "mAP50": 0.6852,
+      "mAP50-95": 0.4765,
+      "inference_ms": 33.9,
+      "total_ms": 35.0,
+      "fps_cpu": 28.5,
+      "size_mb": 6.49
+    },
+    {
+      "format": "onnx",
+      "imgsz": 416,
+      "mAP50": 0.6906,
+      "mAP50-95": 0.4794,
+      "inference_ms": 29.3,
+      "total_ms": 30.9,
+      "fps_cpu": 32.4,
+      "size_mb": 12.69
+    },
+    {
+      "format": "pytorch",
+      "imgsz": 320,
+      "mAP50": 0.6067,
+      "mAP50-95": 0.4026,
+      "inference_ms": 28.7,
+      "total_ms": 29.8,
+      "fps_cpu": 33.6,
+      "size_mb": 6.49
+    },
+    {
+      "format": "onnx",
+      "imgsz": 320,
+      "mAP50": 0.6096,
+      "mAP50-95": 0.4048,
+      "inference_ms": 18.9,
+      "total_ms": 20.2,
+      "fps_cpu": 49.5,
+      "size_mb": 12.66
+    }
+  ]
+}

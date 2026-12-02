@@ -1,0 +1,16 @@
+{
+  "video": "/kaggle/input/datasets/anupriya2202/ppe-test-video/site.mp4",
+  "frames": 577,
+  "fps_processing": 24.99,
+  "tracker": "bytetrack.yaml",
+  "unique_tracks": 7,
+  "tracks_min_10_frames": 7,
+  "count_in": 0,
+  "count_out": 0,
+  "verdicts": {
+    "compliant": 2,
+    "unknown": 1,
+    "violation": 4
+  },
+  "crossing_events": []
+}

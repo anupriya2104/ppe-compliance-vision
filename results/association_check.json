@@ -1,0 +1,43 @@
+{
+  "split": "test",
+  "persons": 272,
+  "min_containment": 0.5,
+  "regions": {
+    "helmet": [
+      0.0,
+      0.45
+    ],
+    "vest": [
+      0.1,
+      0.85
+    ]
+  },
+  "item_boxes_attached_pct": {
+    "no_vest": 100.0,
+    "no_helmet": 96.4,
+    "helmet": 96.2,
+    "vest": 99.1
+  },
+  "item_boxes_total": {
+    "no_vest": 56,
+    "no_helmet": 110,
+    "helmet": 160,
+    "vest": 211
+  },
+  "person_status_pct": {
+    "helmet": {
+      "unknown": 5.9,
+      "violation": 38.2,
+      "ok": 55.9
+    },
+    "vest": {
+      "violation": 20.2,
+      "ok": 76.8,
+      "unknown": 2.9
+    }
+  },
+  "persons_with_conflicting_labels": {
+    "helmet": 9,
+    "vest": 2
+  }
+}

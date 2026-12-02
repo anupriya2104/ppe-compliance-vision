@@ -1,0 +1,12 @@
+{
+  "run": "scratch",
+  "weights_init": "yolov8n.yaml",
+  "overrides": {
+    "pretrained": false
+  },
+  "epochs": 60,
+  "imgsz": 640,
+  "batch": 32,
+  "seed": 0,
+  "train_minutes": 9.17
+}

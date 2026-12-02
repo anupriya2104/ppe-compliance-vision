@@ -1,0 +1,8 @@
+track_id,first_frame,last_frame,frames,violation_frames,compliant_frames,verdict
+2,0,576,574,0,572,compliant
+3,0,119,120,0,0,unknown
+95,187,288,59,53,0,violation
+110,411,437,17,14,0,violation
+146,284,410,108,67,35,violation
+229,435,576,140,46,90,compliant
+234,422,434,12,9,0,violation

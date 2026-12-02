@@ -67,34 +67,111 @@ The four training experiments are:
 
 A PPE box counts for a worker if at least 50% of it lies inside the worker's box *and* it sits in the right body region. For a helmet that region is the top 45% of the person box; for a vest it is 10–85% of the height. If both a `helmet` and a `no_helmet` box land on the same worker, the more confident one wins.
 
-To test the rule without any model in the loop, I ran it on the **ground-truth labels** of the val split (481 people):
+To test the rule without any model in the loop, I ran it on the **ground-truth labels** of the test split (272 people, `results/association_check.json`):
 
 | | helmet / no_helmet | vest / no_vest |
 |---|---|---|
-| labelled item boxes attached to a person | 95.6% / 97.2% | 99.7% / 100% |
-| people with a known status | 94.6% | 96.7% |
-| people with conflicting labels (both + and −) | 5 | 3 |
+| labelled item boxes attached to a person | 96.2% / 96.4% | 99.1% / 100% |
+| people with a known status | 94.1% | 97.1% |
+| people with conflicting labels (both + and −) | 9 | 2 |
 
-The rule therefore loses at most about 5% of people before the detector adds its own errors. The 18 helmet / no_helmet boxes it fails to attach split evenly three ways: 6 have no labelled person at all, 6 sit outside the head region, and 6 overlap the person box by less than 50% (5 of these stick out above it).
+The rule therefore loses about 3–6% of people before the detector adds its own errors. On the val split, the 18 helmet / no_helmet boxes it failed to attach split evenly three ways: 6 have no labelled person at all, 6 sit outside the head region, and 6 overlap the person box by less than 50% (5 of these stick out above it).
 
 ## Results
 
-> Filled in from the Kaggle run (`notebooks/kaggle_train.ipynb`, T4 GPU, 60 epochs, imgsz 640, seed 0).
+All numbers come from one run of `notebooks/kaggle_train.ipynb` on a Kaggle T4 GPU: YOLOv8n, 60 epochs, imgsz 640, batch 32, seed 0. Detection metrics are on the **held-out test split** (100 images, 1,614 boxes); val was used only to pick the best checkpoint. Raw outputs are in `results/`.
 
-### Training experiments: test split, all 12 classes
-_TBD after the run (`results/summary.md`)._
+### Training experiments (test split, all 12 classes)
+
+| run | what changes | precision | recall | mAP50 | mAP50-95 | best epoch | train time |
+|---|---|---|---|---|---|---|---|
+| **pretrained** | COCO weights, full fine-tune | **0.896** | **0.710** | **0.770** | **0.547** | 56 | 9.6 min |
+| frozen | COCO weights, backbone (first 10 layers) frozen | 0.894 | 0.673 | 0.755 | 0.536 | 59 | 8.8 min |
+| noaug | COCO weights, augmentation off | 0.825 | 0.666 | 0.700 | 0.480 | 19 | 8.1 min |
+| scratch | random init | 0.801 | 0.468 | 0.541 | 0.303 | 59 | 9.2 min |
+
+![learning curves](results/learning_curves.png)
+
+What the experiments show:
+
+- **Transfer learning matters most.** Starting from COCO weights instead of random init raises mAP50-95 from 0.303 to 0.547. The scratch model was still improving at epoch 60, so this gap is for an equal 60-epoch budget. With much longer training the scratch model would narrow it, but on 700 images it is unlikely to close it.
+- **Freezing the backbone costs little.** The frozen run is only 1.1 mAP50-95 points behind full fine-tuning and trains about 8% faster. COCO features already transfer well to construction scenes, and most of the gain comes from the detection head.
+- **Augmentation is what prevents overfitting.** With augmentation off, validation mAP stops improving at epoch 19. After epoch 23 the validation loss rises (+2.9%) while the training loss keeps falling. The final train/val loss gap is 1.59, against 0.30 for the augmented run. On the test split, the cost is 6.7 mAP50-95 points.
+
+These are single-seed runs on a 100-image test split, so differences of about 1 point (pretrained vs frozen) are within noise. Differences of 7–24 points are not.
 
 ### Person class: zero-shot COCO vs fine-tuned
-_TBD. COCO's YOLOv8n already detects people well, so this checks whether fine-tuning on 700 images kept or hurt that ability._
 
-### Learning curves and overfitting
-_TBD (`results/learning_curves.png`)._
+| model | precision | recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|
+| COCO YOLOv8n, no fine-tuning | 0.965 | 0.846 | 0.926 | 0.724 |
+| fine-tuned (pretrained run) | 0.939 | 0.908 | 0.936 | 0.764 |
+
+COCO's model already detects people well. Fine-tuning kept that ability and improved it a little: recall rose from 0.846 to 0.908 (more partly-hidden workers found) and mAP50-95 from 0.724 to 0.764, at a small cost in precision.
+
+### Per class (pretrained run, test split)
+
+| class | test boxes | precision | recall | mAP50 | mAP50-95 |
+|---|---|---|---|---|---|
+| Person | 272 | 0.939 | 0.908 | 0.936 | 0.764 |
+| helmet | 160 | 0.964 | 0.869 | 0.934 | 0.750 |
+| vest | 211 | 0.978 | 0.847 | 0.899 | 0.693 |
+| goggles | 77 | 0.954 | 0.987 | 0.995 | 0.677 |
+| boots | 255 | 0.922 | 0.745 | 0.853 | 0.645 |
+| no_boots | 75 | 0.915 | 0.716 | 0.816 | 0.606 |
+| gloves | 213 | 0.916 | 0.717 | 0.804 | 0.598 |
+| forklift | 35 | 0.876 | 0.810 | 0.846 | 0.548 |
+| no_vest | 56 | 0.824 | 0.679 | 0.665 | 0.469 |
+| no_gloves | 117 | 0.883 | 0.496 | 0.578 | 0.368 |
+| no_helmet | 110 | 0.783 | 0.509 | 0.573 | 0.332 |
+| no_goggle | 33 | 0.792 | 0.242 | 0.343 | 0.117 |
+
+The **"no_" classes are the weak spot**: no_helmet, no_gloves and no_goggle have recall of about 0.24–0.51. They describe the *absence* of an object, so the model has to recognise a bare head or hand rather than a distinctive item. They are also the rarest classes in training (no_goggle has 232 train boxes against 1,748 for boots). For a compliance system this matters, because these are exactly the violation classes. A missed no_helmet becomes "unknown", not "compliant", which is why the compliance logic keeps those two states separate.
 
 ### Edge deployment: ONNX vs PyTorch on CPU
-_TBD (`results/benchmark.md`)._
 
-### Video: tracking and counting
-_TBD. Compare the automatic line count with a hand count on the same clip._
+Kaggle CPU (x86_64, 4 threads), batch 1, test split (`results/benchmark.md`):
+
+| format | imgsz | mAP50 | mAP50-95 | latency ms | FPS |
+|---|---|---|---|---|---|
+| PyTorch | 640 | 0.772 | 0.549 | 60.8 | 16.5 |
+| ONNX | 640 | 0.775 | 0.548 | 64.5 | 15.5 |
+| PyTorch | 416 | 0.685 | 0.476 | 35.0 | 28.5 |
+| ONNX | 416 | 0.691 | 0.479 | 30.9 | 32.4 |
+| PyTorch | 320 | 0.607 | 0.403 | 29.8 | 33.6 |
+| ONNX | 320 | 0.610 | 0.405 | 20.2 | 49.5 |
+
+- **ONNX export loses no accuracy** (within ±0.003 mAP at every size).
+- **ONNX is not automatically faster.** At 640 px it was slightly *slower* on this CPU. At 320 px it was about 1.5× faster (20 vs 30 ms).
+- **Shrinking the input is the bigger lever, and it is expensive here.** Going from 640 to 320 px raises speed about 3× but drops mAP50-95 from 0.549 to 0.405, because about 19% of boxes are tiny (boots, gloves, helmets on distant workers). For a real camera I would pick 416 px ONNX (32 FPS, mAP50-95 0.479) and confirm on the target device.
+- The ONNX file is larger (12.8 vs 6.5 MB) because the `.pt` checkpoint stores FP16 weights and the ONNX export is FP32.
+- For reference, inference on the T4 GPU takes 6.7 ms per image at 640 px.
+
+### Video: tracking and per-worker compliance (a failure case)
+
+Test clip: a 24-second Pexels video ([Everett Bumstead](https://www.pexels.com/video/workers-walking-in-construction-site-5434223/), 577 frames, 1920×1080). A handheld camera follows **two workers from behind; both wear a hard hat and a vest** (checked by eye).
+
+| | ground truth | system output |
+|---|---|---|
+| workers | 2 | 7 track IDs |
+| verdicts | 2 compliant | 2 compliant, 4 violation, 1 unknown |
+| line crossings | 0 (the camera moves with the workers) | 0 |
+
+![failure case](results/video_failure_case.jpg)
+
+*Left worker: correct, compliant, one ID for the whole clip. Right worker: wrongly flagged (red box) and given six different IDs over the clip.*
+
+- **Worker 1** (red hard hat, red vest) was handled correctly: **one track ID for all 577 frames**, with helmet and vest "ok" in 572 frames.
+- **Worker 2** was handled badly, for two separate reasons:
+  1. **False "no helmet".** Their vest was detected correctly in almost every frame. Their **dark grey hard hat, seen from behind and partly covered by the broom they carry**, was repeatedly classified as `no_helmet`. In the training images, helmets are mostly bright colours seen from the front or side, so this is a gap in the training data, not a bug in the compliance logic.
+  2. **ID switches.** The same person received **6 track IDs** (3 → 95 → 146 → 229, plus two short ones, 110 and 234), mostly when they overlapped worker 1 or the broom covered them. Each new ID restarts the 15-frame smoothing, which is why short fragments ended up as "violation".
+
+Fixes I would try next:
+- add dark and rear-view helmet images to the training set
+- a re-identification tracker (BoT-SORT with ReID) to reduce ID switches
+- a minimum track length before a verdict is reported
+
+The line-crossing count of 0 is correct but says little, because nobody crosses a fixed line in a moving-camera clip. The counter is checked by unit tests rather than this video.
 
 ## Run it
 
@@ -121,7 +198,8 @@ pytest -q
 
 - **Small dataset.** With 1,000 images and a 100-image test split, per-class numbers for rare classes rest on a few dozen boxes, so treat differences of a few mAP points as noise.
 - **"unknown" is not "compliant".** A worker with no detected helmet *or* no_helmet is reported as unknown, never as a violation. A real deployment would need a policy for how long a worker can stay unknown.
-- **Counting is not tracking accuracy.** Counting accuracy is checked against a hand count on one clip, not against a labelled multi-object-tracking benchmark (MOTA / IDF1). ID switches during occlusion would inflate the count.
+- **Tracking was checked on one short clip, not a benchmark.** It was not scored on a labelled multi-object-tracking benchmark (MOTA / IDF1). On that clip, ID switches during occlusion turned 2 workers into 7 tracks, which would also inflate line counts.
+- **One seed, one run.** Small differences between runs (about 1 mAP point) are not significant.
 - **CPU timings depend on the machine.** The benchmark records the CPU it ran on.
 
 ## Licence notes
